@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy – Group Study Scheduler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===================== TOP NAVBAR ===================== -->
+<nav class="topnav">
+  <div class="topnav-logo">📚 Study Buddy</div>
+  <div class="topnav-search">
+    <input type="text" placeholder="Search groups/sessions…" />
+  </div>
+  <div class="topnav-actions">
+    <button class="notif-btn" aria-label="Notifications">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="notif-badge">3</span>
+    </button>
+    <div class="avatar">AK</div>
+  </div>
+</nav>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar">
+  <div class="sidebar-user">
+    <div class="avatar">AK</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Aditya Kumar</div>
+      <div class="sidebar-user-sub">Statistics · Year 3</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <ul>
+      <li>
+        <button class="sidebar-link active" data-screen="screen-dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-link" data-screen="screen-groups">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Groups
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-link" data-screen="screen-create-session">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-link" data-screen="screen-notes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Notes
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-link" data-screen="screen-attendance">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Attendance
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-link" data-screen="screen-profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </button>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main class="main-content">
+
+  <!-- ================================================
+       SCREEN 1: Dashboard
+       ================================================ -->
+  <div class="screen active" id="screen-dashboard">
+    <div class="page-header">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Tuesday, June 10, 2026</p>
+    </div>
+
+    <!-- Upcoming Sessions -->
+    <div class="section-header mb-12">
+      <span class="section-title">Upcoming Sessions</span>
+      <a class="view-all-link">View All</a>
+    </div>
+    <div class="sessions-grid mb-24">
+      <!-- Session Card 1 -->
+      <div class="session-card">
+        <div class="session-card-top">
+          <span class="session-group-name">Statistics Group</span>
+          <span class="badge badge-orange">Tomorrow</span>
+        </div>
+        <div class="session-meta">
+          <span class="session-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            10:00 AM
+          </span>
+          <span class="session-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Room 204
+          </span>
+        </div>
+        <div class="session-agenda">📖 Agenda: Ch.5 &amp; 6 problems</div>
+        <div class="members-row">
+          <div class="member-avatars">
+            <div class="member-avatar-sm">PS</div>
+            <div class="member-avatar-sm purple">AK</div>
+            <div class="member-avatar-sm teal">RV</div>
+            <div class="member-avatar-sm orange">SN</div>
+            <div class="member-avatar-sm more">+2</div>
+          </div>
+          <span class="members-count">4/6 members</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:67%"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm btn-full">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Join Session
+        </button>
+      </div>
+
+      <!-- Session Card 2 -->
+      <div class="session-card" style="border-left-color: #7C3AED;">
+        <div class="session-card-top">
+          <span class="session-group-name">Database Systems</span>
+          <span class="badge badge-blue">Fri 2:00 PM</span>
+        </div>
+        <div class="session-meta">
+          <span class="session-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            2:00 PM
+          </span>
+          <span class="session-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Online
+          </span>
+        </div>
+        <div class="session-agenda">📖 Agenda: Normal forms quiz</div>
+        <div class="members-row">
+          <div class="member-avatars">
+            <div class="member-avatar-sm teal">RV</div>
+            <div class="member-avatar-sm">AK</div>
+            <div class="member-avatar-sm orange">KM</div>
+            <div class="member-avatar-sm more">+2</div>
+          </div>
+          <span class="members-count">3/5 members</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:60%; background:#7C3AED;"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm btn-full" style="background:#7C3AED; border-color:#7C3AED;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Join Session
+        </button>
+      </div>
+    </div>
+
+    <!-- Recent Notes -->
+    <div class="section-header mb-12">
+      <span class="section-title">Recent Notes</span>
+      <button class="btn btn-primary btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Upload Note
+      </button>
+    </div>
+    <div class="card notes-list-card mb-24">
+      <div class="note-row">
+        <div class="note-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="note-info">
+          <div class="note-name">Stats-Ch5.pdf</div>
+          <div class="note-meta">by Priya · 2h ago</div>
+        </div>
+        <button class="btn btn-outlined btn-sm">View</button>
+      </div>
+      <div class="note-row">
+        <div class="note-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="note-info">
+          <div class="note-name">DB-NormalForms.txt</div>
+          <div class="note-meta">by Rahul · 5h ago</div>
+        </div>
+        <button class="btn btn-outlined btn-sm">View</button>
+      </div>
+    </div>
+
+    <!-- Group Activity Summary -->
+    <div class="section-header mb-12">
+      <span class="section-title">Group Activity Summary</span>
+    </div>
+    <div class="card">
+      <div class="activity-row">
+        <div class="activity-row-top">
+          <span class="activity-name">Statistics 101</span>
+          <span class="activity-stats-text">3 sessions this week · Avg attendance <strong>83%</strong></span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill green" style="width:83%"></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="activity-row-top">
+          <span class="activity-name">Database Systems</span>
+          <span class="activity-stats-text">2 sessions this week · Avg attendance <strong>72%</strong></span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill orange" style="width:72%"></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /screen-dashboard -->
+
+
+  <!-- ================================================
+       SCREEN 2: Groups
+       ================================================ -->
+  <div class="screen" id="screen-groups">
+    <div class="groups-layout">
+      <!-- Left: Groups List -->
+      <div class="groups-left">
+        <div class="groups-header">
+          <h2>Groups</h2>
+          <div class="groups-header-btns">
+            <button class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Create Group
+            </button>
+            <button class="btn btn-outlined btn-sm">Join Group</button>
+          </div>
+        </div>
+
+        <!-- Group Cards -->
+        <div class="group-card">
+          <div class="group-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="group-card-info">
+            <div class="group-card-name">Statistics 101</div>
+            <div class="group-card-sub">6 members · Course: STAT201</div>
+          </div>
+          <span class="badge badge-green" style="margin-right:8px;">Open</span>
+          <div class="group-card-actions">
+            <button class="btn btn-primary btn-sm" onclick="showScreen('screen-group-detail')">View</button>
+            <button class="btn btn-danger btn-sm">Leave</button>
+          </div>
+        </div>
+
+        <div class="group-card">
+          <div class="group-card-icon green-bg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div class="group-card-info">
+            <div class="group-card-name">Database Systems</div>
+            <div class="group-card-sub">5 members · Course: CS301</div>
+          </div>
+          <span class="badge badge-green" style="margin-right:8px;">Open</span>
+          <div class="group-card-actions">
+            <button class="btn btn-primary btn-sm">View</button>
+            <button class="btn btn-danger btn-sm">Leave</button>
+          </div>
+        </div>
+
+        <div class="group-card">
+          <div class="group-card-icon orange-bg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="group-card-info">
+            <div class="group-card-name">Mechanical Design</div>
+            <div class="group-card-sub">4 members · Course: ME201</div>
+          </div>
+          <span class="badge badge-green" style="margin-right:8px;">Open</span>
+          <div class="group-card-actions">
+            <button class="btn btn-primary btn-sm">View</button>
+            <button class="btn btn-danger btn-sm">Leave</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Forms Panel -->
+      <div class="groups-right">
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="tabs" style="padding:0 20px; margin-bottom:0;">
+            <button class="tab-btn active" onclick="switchTab(this,'group-tab-create')">Create Group</button>
+            <button class="tab-btn" onclick="switchTab(this,'group-tab-join')">Join Group</button>
+          </div>
+          <div style="padding:20px;">
+            <!-- Create Group Pane -->
+            <div class="tab-pane active" id="group-tab-create">
+              <div class="form-group">
+                <label class="form-label">Group Name</label>
+                <input class="form-input" type="text" placeholder="e.g. Statistics 101" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Course / Topic</label>
+                <input class="form-input" type="text" placeholder="e.g. STAT201" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea" rows="3" placeholder="Brief description of the study group…"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Member Limit</label>
+                <input class="form-input" type="number" value="10" min="2" max="50" />
+              </div>
+              <button class="btn btn-primary btn-full">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Create Group
+              </button>
+            </div>
+            <!-- Join Group Pane -->
+            <div class="tab-pane" id="group-tab-join">
+              <div class="form-group">
+                <label class="form-label">Invite Link or Course Code</label>
+                <input class="form-input" type="text" placeholder="Paste invite link or enter code…" />
+              </div>
+              <p class="text-sm text-secondary" style="margin-bottom:16px;">Ask your group leader for the invite link or course access code to join an existing group.</p>
+              <button class="btn btn-primary btn-full">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                Join Group
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /screen-groups -->
+
+
+  <!-- ================================================
+       SCREEN 3: Group Detail
+       ================================================ -->
+  <div class="screen" id="screen-group-detail">
+    <div class="breadcrumb">
+      <span onclick="showScreen('screen-groups')">Groups</span> &rsaquo; Statistics 101
+    </div>
+    <div class="flex-between mb-20">
+      <div>
+        <h1 class="page-title">Statistics 101</h1>
+        <p class="page-subtitle">Leader: Priya Sharma</p>
+      </div>
+      <button class="btn btn-outlined">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Group
+      </button>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'gd-overview')">Overview</button>
+      <button class="tab-btn" onclick="switchTab(this,'gd-schedule')">Schedule</button>
+      <button class="tab-btn" onclick="switchTab(this,'gd-notes')">Notes</button>
+      <button class="tab-btn" onclick="switchTab(this,'gd-attendance')">Attendance</button>
+      <button class="tab-btn" onclick="switchTab(this,'gd-members')">Members</button>
+    </div>
+
+    <!-- Overview Pane -->
+    <div class="tab-pane active" id="gd-overview">
+      <!-- Stat Cards -->
+      <div class="stat-cards-row">
+        <div class="stat-card">
+          <div class="stat-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="stat-card-value">6/10</div>
+            <div class="stat-card-label">Members</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="stat-card-value" style="font-size:14px;margin-top:4px;">Tomorrow, 10 AM</div>
+            <div class="stat-card-label">Next Session</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="stat-card-value">12</div>
+            <div class="stat-card-label">Total Notes</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon orange">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="stat-card-value" style="color:#D97706;">78%</div>
+            <div class="stat-card-label">Avg Attendance</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two column detail -->
+      <div class="detail-two-col">
+        <div class="card">
+          <div class="card-title">Upcoming Schedule</div>
+          <div class="schedule-row">
+            <div class="schedule-info">
+              <div class="schedule-title">Ch.5 &amp; 6 Problems</div>
+              <div class="schedule-time">Tomorrow · 10:00 AM – 11:00 AM · Room 204</div>
+            </div>
+            <button class="btn btn-outlined btn-sm" onclick="showScreen('screen-session-detail')">View</button>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-info">
+              <div class="schedule-title">Midterm Revision</div>
+              <div class="schedule-time">Jun 15 · 2:00 PM – 3:30 PM · Online</div>
+            </div>
+            <button class="btn btn-outlined btn-sm">View</button>
+          </div>
+          <div class="card-footer-btn">
+            <button class="btn btn-primary btn-sm" onclick="showScreen('screen-create-session')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Session
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Notes</div>
+          <div class="schedule-row">
+            <div class="schedule-info">
+              <div class="schedule-title">Stats-Ch5.pdf</div>
+              <div class="schedule-time">by Priya Sharma · 2h ago</div>
+            </div>
+            <button class="btn btn-outlined btn-sm">View</button>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-info">
+              <div class="schedule-title">Hypothesis-Tests.pdf</div>
+              <div class="schedule-time">by Aditya Kumar · Yesterday</div>
+            </div>
+            <button class="btn btn-outlined btn-sm">View</button>
+          </div>
+          <div class="card-footer-btn">
+            <button class="btn btn-outlined btn-sm" onclick="showScreen('screen-notes')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Upload Note
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Members section -->
+      <div class="card">
+        <div class="card-title">Members</div>
+        <div class="member-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;">PS</div>
+          <span class="member-name">Priya Sharma</span>
+          <span class="badge badge-blue">Leader</span>
+        </div>
+        <div class="member-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#7C3AED;">AK</div>
+          <span class="member-name">Aditya Kumar</span>
+          <span class="badge badge-gray">Member</span>
+        </div>
+        <div class="member-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#0D9488;">RV</div>
+          <span class="member-name">Rahul Verma</span>
+          <span class="badge badge-gray">Member</span>
+        </div>
+        <div class="member-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#D97706;">SP</div>
+          <span class="member-name">Sneha Patel</span>
+          <span class="badge badge-gray">Member</span>
+        </div>
+        <div class="member-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#DC2626;">KM</div>
+          <span class="member-name">Karan Mehta</span>
+          <span class="badge badge-gray">Member</span>
+        </div>
+        <div class="member-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#BE185D;">DS</div>
+          <span class="member-name">Divya Singh</span>
+          <span class="badge badge-gray">Member</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Pane (hidden) -->
+    <div class="tab-pane" id="gd-schedule">
+      <div class="card">
+        <p class="text-secondary text-sm">Schedule view — sessions listed here.</p>
+      </div>
+    </div>
+    <!-- Notes Pane (hidden) -->
+    <div class="tab-pane" id="gd-notes">
+      <div class="card">
+        <p class="text-secondary text-sm">Group notes — see Notes screen.</p>
+      </div>
+    </div>
+    <!-- Attendance Pane (hidden) -->
+    <div class="tab-pane" id="gd-attendance">
+      <div class="card">
+        <p class="text-secondary text-sm">Attendance records — see Attendance screen.</p>
+      </div>
+    </div>
+    <!-- Members Pane (hidden) -->
+    <div class="tab-pane" id="gd-members">
+      <div class="card">
+        <p class="text-secondary text-sm">All 6 members listed above in Overview.</p>
+      </div>
+    </div>
+  </div><!-- /screen-group-detail -->
+
+
+  <!-- ================================================
+       SCREEN 4: Create Session
+       ================================================ -->
+  <div class="screen" id="screen-create-session">
+    <div class="breadcrumb">
+      <span onclick="showScreen('screen-groups')">Groups</span> &rsaquo;
+      <span onclick="showScreen('screen-group-detail')">Statistics 101</span> &rsaquo; New Session
+    </div>
+    <div class="page-header">
+      <h1 class="page-title">Create Session</h1>
+    </div>
+
+    <div class="create-session-grid">
+      <!-- Left Col: Session Fields -->
+      <div class="card">
+        <div class="card-title">Session Details</div>
+        <div class="form-group">
+          <label class="form-label">Session Title</label>
+          <input class="form-input" type="text" placeholder="e.g. Ch.5 &amp; 6 Problems" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input class="form-input" type="date" value="2026-06-11" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time</label>
+            <input class="form-input" type="time" value="10:00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Duration</label>
+          <div class="input-with-suffix">
+            <input class="form-input" type="number" value="60" min="15" step="15" />
+            <span class="input-suffix">min</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <input class="form-input" type="text" placeholder="Room number or online link…" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recurrence</label>
+          <select class="form-select">
+            <option>None</option>
+            <option>Weekly</option>
+            <option>Biweekly</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right Col: Agenda + Availability -->
+      <div>
+        <div class="card mb-16">
+          <div class="card-title">Session Agenda</div>
+          <div class="form-group" style="margin-bottom:0;">
+            <textarea class="form-textarea" rows="4" placeholder="Describe what will be covered in this session…">Review Chapter 5 problems (pg. 120–135), work through Chapter 6 practice set. Focus on hypothesis testing and ANOVA examples.</textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Member Availability — Select a Slot</div>
+          <div class="availability-table-wrap">
+            <table class="availability-table">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Mon 10 AM</th>
+                  <th>Mon 2 PM</th>
+                  <th>Tue 10 AM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Priya</td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-no">–</span></td>
+                </tr>
+                <tr>
+                  <td>Aditya</td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-no">–</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Rahul</td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Sneha</td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-no">–</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Karan</td>
+                  <td><span class="avail-no">–</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                  <td><span class="avail-yes">✓</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="best-slot-highlight">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Best slot: Mon 10:00 AM — 4/5 members available
+          </div>
+          <div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                <input type="radio" name="proposed-slot" checked /> Mon 10:00 AM <span class="badge badge-green" style="margin-left:4px;">Best</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                <input type="radio" name="proposed-slot" /> Mon 2:00 PM
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                <input type="radio" name="proposed-slot" /> Tue 10:00 AM
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons Row -->
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Save Session
+      </button>
+      <button class="btn btn-outlined" onclick="showScreen('screen-group-detail')">Cancel</button>
+    </div>
+  </div><!-- /screen-create-session -->
+
+
+  <!-- ================================================
+       SCREEN 5: Session Detail
+       ================================================ -->
+  <div class="screen" id="screen-session-detail">
+    <div class="breadcrumb">
+      <span onclick="showScreen('screen-groups')">Groups</span> &rsaquo;
+      <span onclick="showScreen('screen-group-detail')">Statistics 101</span> &rsaquo; Session
+    </div>
+    <div class="flex-between mb-20" style="flex-wrap:wrap; gap:12px;">
+      <h1 class="page-title">Ch.5 &amp; 6 Problems</h1>
+      <span class="badge badge-orange" style="font-size:13px; padding:5px 12px;">Upcoming</span>
+    </div>
+
+    <div class="session-detail-meta mb-20">
+      <span class="session-detail-meta-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Tomorrow, 10:00 AM – 11:00 AM
+      </span>
+      <span class="session-detail-meta-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Room 204
+      </span>
+    </div>
+
+    <!-- Agenda Card -->
+    <div class="card mb-20">
+      <div class="card-title">Session Agenda</div>
+      <p style="font-size:14px; color:#374151; line-height:1.65;">Review Chapter 5 problems (pg. 120–135), work through Chapter 6 practice set. Focus on hypothesis testing and ANOVA examples.</p>
+    </div>
+
+    <!-- Attendees + Notes -->
+    <div class="session-split">
+      <div class="card">
+        <div class="card-title">Attendees</div>
+        <div class="attendee-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;">PS</div>
+          <span class="attendee-name">Priya Sharma</span>
+          <span class="status-present">✓</span>
+        </div>
+        <div class="attendee-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#7C3AED;">AK</div>
+          <span class="attendee-name">Aditya Kumar</span>
+          <span class="status-present">✓</span>
+        </div>
+        <div class="attendee-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#0D9488;">RV</div>
+          <span class="attendee-name">Rahul Verma</span>
+          <span class="status-absent">–</span>
+        </div>
+        <div class="attendee-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#D97706;">SP</div>
+          <span class="attendee-name">Sneha Patel</span>
+          <span class="status-present">✓</span>
+        </div>
+        <div class="attendee-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#DC2626;">KM</div>
+          <span class="attendee-name">Karan Mehta</span>
+          <span class="status-present">✓</span>
+        </div>
+        <div class="attendee-row">
+          <div class="avatar" style="width:32px;height:32px;font-size:11px;background:#BE185D;">DS</div>
+          <span class="attendee-name">Divya Singh</span>
+          <span class="status-absent">–</span>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <button class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Mark Attendance
+          </button>
+          <button class="btn btn-outlined btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.46 16z"/></svg>
+            Send Reminder
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Session Notes</div>
+        <div class="schedule-row">
+          <div class="schedule-info">
+            <div class="schedule-title">Stats-Ch5.pdf</div>
+            <div class="schedule-time">by Priya Sharma · 2h ago</div>
+          </div>
+          <button class="btn btn-outlined btn-sm">View</button>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-info">
+            <div class="schedule-title">Hypothesis-Tests.pdf</div>
+            <div class="schedule-time">by Aditya Kumar · 3h ago</div>
+          </div>
+          <button class="btn btn-outlined btn-sm">View</button>
+        </div>
+        <div class="card-footer-btn">
+          <button class="btn btn-primary btn-sm btn-full">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Note
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="action-bar">
+      <button class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Session
+      </button>
+      <button class="btn btn-outlined">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Copy Link
+      </button>
+      <button class="btn btn-danger">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Delete Session
+      </button>
+    </div>
+  </div><!-- /screen-session-detail -->
+
+
+  <!-- ================================================
+       SCREEN 6: Notes Library
+       ================================================ -->
+  <div class="screen" id="screen-notes">
+    <div class="flex-between mb-20">
+      <h1 class="page-title">Notes — Statistics 101</h1>
+      <button class="btn btn-primary" onclick="document.getElementById('upload-modal').classList.add('open')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Upload Note
+      </button>
+    </div>
+
+    <!-- Search + Filter Row -->
+    <div class="notes-filters">
+      <input class="form-input" type="text" placeholder="Search notes…" />
+      <select class="form-select">
+        <option>All Topics</option>
+        <option>Statistics</option>
+        <option>Database</option>
+        <option>Mechanics</option>
+      </select>
+      <select class="form-select">
+        <option>All Dates</option>
+        <option>Today</option>
+        <option>This Week</option>
+        <option>This Month</option>
+      </select>
+    </div>
+
+    <!-- Notes Cards -->
+    <div class="note-card">
+      <div class="note-file-icon pdf">PDF</div>
+      <div class="note-card-info">
+        <div class="note-card-title">Stats-Ch5.pdf</div>
+        <div class="note-card-sub">Chapter 5 – Hypothesis Testing &nbsp;·&nbsp; by Priya Sharma &nbsp;·&nbsp; 2h ago</div>
+        <div class="note-tags">
+          <span class="tag">Statistics</span>
+          <span class="tag">Chapter 5</span>
+        </div>
+      </div>
+      <button class="btn btn-outlined btn-sm">View</button>
+    </div>
+
+    <div class="note-card">
+      <div class="note-file-icon txt">TXT</div>
+      <div class="note-card-info">
+        <div class="note-card-title">DB-NormalForms.txt</div>
+        <div class="note-card-sub">Normal Forms Summary &nbsp;·&nbsp; by Rahul Verma &nbsp;·&nbsp; 5h ago</div>
+        <div class="note-tags">
+          <span class="tag">Database</span>
+          <span class="tag">NF</span>
+        </div>
+      </div>
+      <button class="btn btn-outlined btn-sm">View</button>
+    </div>
+
+    <div class="note-card">
+      <div class="note-file-icon pdf">PDF</div>
+      <div class="note-card-info">
+        <div class="note-card-title">ME-Forces.pdf</div>
+        <div class="note-card-sub">Force Analysis Notes &nbsp;·&nbsp; by Sneha Patel &nbsp;·&nbsp; Yesterday</div>
+        <div class="note-tags">
+          <span class="tag">Mechanics</span>
+        </div>
+      </div>
+      <button class="btn btn-outlined btn-sm">View</button>
+    </div>
+  </div><!-- /screen-notes -->
+
+
+  <!-- ================================================
+       SCREEN 7: Attendance
+       ================================================ -->
+  <div class="screen" id="screen-attendance">
+    <div class="flex-between mb-20" style="flex-wrap:wrap;gap:12px;">
+      <h1 class="page-title">Attendance — Statistics 101</h1>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Mark Attendance Now
+        </button>
+        <button class="btn btn-outlined btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="attendance-stats-row">
+      <div class="att-stat">
+        <div class="att-stat-value" style="color:var(--green);">78%</div>
+        <div class="att-stat-label">Avg Attendance</div>
+      </div>
+      <div class="att-stat">
+        <div class="att-stat-value">8</div>
+        <div class="att-stat-label">Total Sessions</div>
+      </div>
+      <div class="att-stat">
+        <div class="att-stat-value" style="color:var(--primary);">2</div>
+        <div class="att-stat-label">Perfect Attendance Members</div>
+      </div>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="card">
+      <div class="attendance-table-wrap">
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Date</th>
+              <th>Priya</th>
+              <th>Aditya</th>
+              <th>Rahul</th>
+              <th>Sneha</th>
+              <th>Karan</th>
+              <th>Divya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ch.5 &amp; 6 Problems</td>
+              <td>Jun 8</td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-absent">–</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-absent">–</span></td>
+            </tr>
+            <tr>
+              <td>Normal Forms Quiz</td>
+              <td>Jun 5</td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-absent">–</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-absent">–</span></td>
+              <td><span class="att-present">✓</span></td>
+            </tr>
+            <tr>
+              <td>Midterm Review</td>
+              <td>Jun 1</td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-absent">–</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+            </tr>
+            <tr>
+              <td>Intro Session</td>
+              <td>May 28</td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+              <td><span class="att-present">✓</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Attendance %</td>
+              <td></td>
+              <td>100%</td>
+              <td>75%</td>
+              <td>75%</td>
+              <td>75%</td>
+              <td>75%</td>
+              <td>50%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="att-summary-line">Overall average attendance: <strong>78%</strong></p>
+    </div>
+  </div><!-- /screen-attendance -->
+
+
+  <!-- ================================================
+       SCREEN 8: Profile & Settings
+       ================================================ -->
+  <div class="screen" id="screen-profile">
+    <div class="page-header">
+      <h1 class="page-title">Profile &amp; Settings</h1>
+    </div>
+
+    <div class="profile-layout">
+      <!-- Left Column -->
+      <div>
+        <!-- Profile Information Card -->
+        <div class="card">
+          <div class="card-title">Profile Information</div>
+          <div class="profile-avatar-row">
+            <div class="avatar large">AK</div>
+            <div>
+              <div style="font-size:16px;font-weight:700;">Aditya Kumar</div>
+              <a class="change-photo">Change Photo</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" value="Aditya Kumar" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" value="aditya@university.edu" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Course</label>
+            <input class="form-input" type="text" value="Computer Science" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Year</label>
+            <select class="form-select">
+              <option>Year 1</option>
+              <option>Year 2</option>
+              <option selected>Year 3</option>
+              <option>Year 4</option>
+              <option>Postgraduate</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Save Changes
+          </button>
+        </div>
+
+        <!-- Account Card -->
+        <div class="card mt-16">
+          <div class="card-title">Account</div>
+          <div class="account-actions">
+            <button class="btn btn-outlined">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Data
+            </button>
+            <button class="btn btn-danger">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              Delete Account
+            </button>
+          </div>
+          <p class="account-warning">⚠️ Deleting your account is permanent and cannot be undone. All your data, groups, and notes will be removed.</p>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="card">
+          <div class="card-title">Preferences</div>
+
+          <div class="form-group">
+            <label class="form-label">Reminder Time</label>
+            <select class="form-select">
+              <option>15 minutes before</option>
+              <option selected>30 minutes before</option>
+              <option>1 hour before</option>
+              <option>1 day before</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Language</label>
+            <select class="form-select">
+              <option selected>English</option>
+              <option>Hindi</option>
+              <option>Spanish</option>
+              <option>French</option>
+            </select>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Email Notifications</div>
+                <div class="toggle-sub">Receive session updates via email</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Session Reminders</div>
+                <div class="toggle-sub">Notify before upcoming sessions</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">New Notes Alert</div>
+                <div class="toggle-sub">Alert when group members upload notes</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <button class="btn btn-primary btn-full">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Save Preferences
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /screen-profile -->
+
+</main><!-- /main-content -->
+
+
+<!-- ================================================
+     UPLOAD NOTE MODAL
+     ================================================ -->
+<div class="modal-overlay" id="upload-modal" onclick="handleModalClick(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">Upload Note</span>
+      <button class="modal-close" onclick="document.getElementById('upload-modal').classList.remove('open')">&times;</button>
+    </div>
+
+    <div class="drop-zone" onclick="this.querySelector('input').click()">
+      <div class="drop-zone-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <p style="font-weight:600;color:#374151;margin-bottom:4px;">Drag &amp; drop or click to browse</p>
+      <p style="font-size:12px;">PDF, TXT, DOCX up to 20MB</p>
+      <input type="file" style="display:none;" accept=".pdf,.txt,.docx" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Topic / Tags</label>
+      <input class="form-input" type="text" placeholder="e.g. Statistics, Chapter 5" />
+    </div>
+
+    <div class="form-group" style="margin-bottom:0;">
+      <label class="form-label">Short Summary</label>
+      <textarea class="form-textarea" rows="3" placeholder="Brief description of the note content…"></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="flex:1;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload
+      </button>
+      <button class="btn btn-outlined" onclick="document.getElementById('upload-modal').classList.remove('open')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================
+     JAVASCRIPT
+     ================================================ -->
+<script>
+  // ---- Screen Navigation ----
+  function showScreen(screenId) {
+    // Hide all screens
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    // Show target
+    const target = document.getElementById(screenId);
+    if (target) target.classList.add('active');
+
+    // Update sidebar active state
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.classList.remove('active');
+      if (link.dataset.screen === screenId) {
+        link.classList.add('active');
+      }
+    });
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+
+  // Sidebar link click handlers
+  document.querySelectorAll('.sidebar-link[data-screen]').forEach(link => {
+    link.addEventListener('click', () => {
+      showScreen(link.dataset.screen);
+    });
+  });
+
+  // ---- Tab Switching (generic) ----
+  function switchTab(clickedBtn, paneId) {
+    // Find sibling tab buttons (same parent .tabs)
+    const tabsEl = clickedBtn.closest('.tabs');
+    if (tabsEl) {
+      tabsEl.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      clickedBtn.classList.add('active');
+    }
+    // Find sibling tab panes (same parent container)
+    const container = tabsEl ? tabsEl.parentElement : clickedBtn.closest('.card, .screen, .groups-right > .card > div');
+    if (container) {
+      container.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    }
+    const pane = document.getElementById(paneId);
+    if (pane) pane.classList.add('active');
+  }
+
+  // ---- Modal backdrop click ----
+  function handleModalClick(e) {
+    if (e.target === e.currentTarget) {
+      e.currentTarget.classList.remove('open');
+    }
+  }
+</script>
+</body>
+</html>
